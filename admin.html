@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הוספת משתמש | פתגמי סבתא</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:460px;margin:30px auto;padding:0 16px;background:#FBF5EA}
+input,button{font:inherit;font-size:17px;padding:10px;width:100%;margin:6px 0;border-radius:10px;border:1px solid #ccc}
+button{background:#0E7C86;color:#fff;border:0;font-weight:700}
+code{display:block;background:#fff;padding:12px;border-radius:10px;word-break:break-all;direction:ltr;text-align:left}
+</style>
+</head>
+<body>
+<h2>יצירת שורת משתמש חדש</h2>
+<p>הקלידו שם משתמש וסיסמה. העתיקו את השורה שתופיע לקובץ js/users.js בתוך הרשימה USERS.</p>
+<input id="u" placeholder="שם משתמש">
+<input id="p" type="password" placeholder="סיסמה">
+<button id="go">צור שורה</button>
+<code id="out"></code>
+<script src="js/users.js"></script>
+<script>
+document.getElementById("go").onclick = async () => {
+  const u = document.getElementById("u").value.trim().toLowerCase();
+  const p = document.getElementById("p").value;
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(window.AUTH_SALT + u + ":" + p));
+  const h = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+  document.getElementById("out").textContent = '"' + h + '", // ' + u;
+};
+</script>
+</body>
+</html>
