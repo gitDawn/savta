@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700&family=Noto+Naskh+Arabic:wght@500;700&family=Noto+Serif:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -38,6 +38,13 @@
     <button class="link" id="logout">יציאה</button>
   </header>
   <p class="intro">בחרו קופסה. שולפים קלף, מקריאים את הפתגם בקול, כולם מנחשים מה הוא אומר, ואז לוחצים על ״גילוי״.</p>
+  <div class="levels" id="levels" role="group" aria-label="רמת קושי">
+    <span class="levels-title">רמת קושי:</span>
+    <button class="chip on" data-level="0">הכול</button>
+    <button class="chip" data-level="1">קל</button>
+    <button class="chip" data-level="2">בינוני</button>
+    <button class="chip" data-level="3">קשה</button>
+  </div>
   <div id="boxList" class="box-list"></div>
 </section>
 
@@ -66,7 +73,7 @@
           <div class="frame">
             <div class="band"><span>הפירוש</span><span id="bNum"></span></div>
             <div class="back-body">
-              <h3>תרגום מילולי</h3>
+              <h3 id="literalTitle">תרגום מילולי</h3>
               <p id="literal"></p>
               <h3>מה זה אומר בפועל</h3>
               <p id="meaning"></p>
@@ -85,7 +92,7 @@
 </section>
 
 <script src="js/users.js"></script>
-<script src="js/data.js?v=4"></script>
-<script src="js/app.js?v=4"></script>
+<script src="js/data.js?v=5"></script>
+<script src="js/app.js?v=5"></script>
 </body>
 </html>
